@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#1a0b0e">
+<title>铁头小虎</title>
+<link rel="stylesheet" href="../dist/style.css">
+<script src="./xhs-mock.js"></script>
+<script defer src="../dist/js/boot.js"></script>
+<script defer src="../dist/js/art.js"></script>
+<script defer src="../dist/js/art2.js"></script>
+<script defer src="../dist/js/audio.js"></script>
+<script defer src="../dist/js/levels.js"></script>
+<script defer src="../dist/js/game.js"></script>
+<script defer src="../dist/js/main.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="shell">
+    <div id="bezel">
+      <canvas id="cv" width="512" height="480"></canvas>
+      <div id="boot">
+        <div class="bt-title">铁头小虎</div>
+        <div class="bt-sub">除夕大冒险 · 原创复古横版闯关</div>
+        <div id="bootmsg" class="bt-msg">正在插卡带……</div>
+        <button id="retry" type="button" hidden>重新载入</button>
+      </div>
+    </div>
+    <div id="bar">
+      <div class="logo">铁头小虎<small>TIETOU 8-BIT</small></div>
+      <div class="tools">
+        <button id="share" type="button" hidden>发笔记晒成绩</button>
+        <button id="mute" type="button">声音：开</button>
+      </div>
+    </div>
+    <div id="keys">键盘：方向键 / WASD 移动 · Z 或空格 跳(A) · X 或 Shift 跑/扔(B) · Enter 开始 · C 选择</div>
+  </div>
+  <div id="pad">
+    <div id="deco" hidden>
+      <div class="led"><i></i>电源</div>
+      <div class="emb">TIETOU · 8 BIT</div>
+      <div class="grill"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="dpad">
+      <div id="du" class="arm"></div>
+      <div id="dd" class="arm"></div>
+      <div id="dl" class="arm"></div>
+      <div id="dr" class="arm"></div>
+      <div class="hub"></div>
+    </div>
+    <div id="mid">
+      <div id="bse" class="mb"><i class="pill"></i><span>选择</span></div>
+      <div id="bst" class="mb"><i class="pill"></i><span>开始</span></div>
+    </div>
+    <div id="ab">
+      <div class="bw"><div id="bb" class="btn">B</div><span>跑 / 扔</span></div>
+      <div class="bw"><div id="ba" class="btn">A</div><span>跳</span></div>
+    </div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+</body>
+</html>
