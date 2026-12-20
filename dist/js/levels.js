@@ -98,55 +98,58 @@
     list.forEach(function (it) { a.d(it[0], it[1], 13); });
   }
 
-  /* ===== 1-1 胡同口 ===== */
+  /* ===== 第一关 胡同口 ===== */
   function L11(L, hard) {
-    var a = new Area('main', 220, 'day', { music: 'day', mid: 100 });
-    a.gr(0, 68).gr(71, 85).gr(89, 152).gr(155, 219);
-    dayDecor(a, 220);
-    streetDecor(a, [['house', 2], ['bush', 22], ['tree', 40], ['house2', 54], ['bush', 74], ['house', 100], ['tree', 118], ['bush', 128], ['house2', 167], ['tree', 178], ['bush', 192]]);
-    a.q(12, 9, 'coin');
-    a.bs(16, 20, 9);
-    a.q(18, 9, 'power');
-    a.b(18, 5, 'multi');
-    a.e('coal', 24, 12);
-    a.jar(28, 2);
-    a.e('coal', 33, 12);
-    a.jar(37, 3, { to: { area: 'cellar' } });
-    a.hid(42, 9, '1up');
-    a.jar(46, 4);
-    a.e(hard ? 'frog' : 'coal', 50, 12).e('coal', 52, 12);
-    a.b(57, 9).q(58, 9, 'coin').b(59, 9).q(60, 9, 'power').b(61, 9);
-    a.coins(66, 72, 9);
-    a.bs(74, 81, 9);
-    a.q(77, 9, 'coin');
-    a.bs(78, 83, 5);
-    a.q(81, 5, 'coin');
-    a.e('coal', 79, 4).e('coal', 82, 4);
-    a.b(84, 9, 'vine');
-    a.q(92, 9, 'coin');
-    a.b(93, 9, 'star');
-    a.q(94, 9, 'coin');
-    a.jar(98, 3, { carp: true });
-    a.e('frog', 104, 12);
-    a.q(108, 9, 'coin').q(111, 9, 'coin').q(111, 5, 'power').q(114, 9, 'coin');
-    a.e('coal', 112, 12).e(hard ? 'frog' : 'coal', 115, 12);
-    a.bs(120, 122, 9);
-    a.b(121, 9, 'multi');
-    a.e('coal', 124, 12);
-    a.fill(132, 10, 139, 12, T.HB);
-    a.coins(133, 138, 8);
-    a.e('frog', 137, 9);
-    a.stairs(146, 3, 1);
-    a.fill(149, 10, 152, 12, T.HB);
-    a.fill(155, 10, 156, 12, T.HB);
-    a.stairs(157, 3, -1);
-    a.jar(163, 2, { id: 'back' });
-    a.b(168, 9).q(169, 9, 'coin').b(170, 9).b(171, 9);
-    a.e('coal', 172, 12).e('coal', 174, 12);
-    a.e(hard ? 'frogw' : 'frog', 178, 12);
-    a.stairs(183, 5, 1);
-    a.fill(188, 8, 190, 12, T.HB);
-    a.end(197);
+    var a = new Area('main', 210, 'day', { music: 'day', mid: 104 });
+    a.gr(0, 47).gr(50, 96).gr(100, 139).gr(145, 209);
+    dayDecor(a, 210);
+    streetDecor(a, [['house', 2], ['tree', 20], ['bush', 38], ['house2', 56], ['tree', 74], ['house', 104], ['bush', 120], ['tree', 132], ['house2', 150], ['bush', 168], ['tree', 182]]);
+    /* 开头：单个福块 + 三连砖，高处藏一块多金币砖 */
+    a.q(9, 9, 'coin');
+    a.b(13, 9).q(14, 9, 'power').b(15, 9);
+    a.b(14, 5, 'multi');
+    a.e('coal', 21, 12);
+    a.jar(26, 2);
+    a.e('coal', 30, 12);
+    a.jar(34, 3, { to: { area: 'cellar' } });
+    a.coins(38, 43, 8);
+    a.hid(45, 9, '1up');
+    /* 小坑之后：门墩台阶 + 一排砖 */
+    a.fill(52, 11, 55, 12, T.HB);
+    a.e(hard ? 'frogw' : 'frog', 58, 12);
+    a.bs(60, 66, 9);
+    a.q(63, 9, 'coin');
+    a.q(62, 5, 'power');
+    a.e('coal', 64, 8);
+    a.bs(68, 72, 9);
+    a.b(70, 9, 'vine');
+    a.jar(76, 3, { carp: true });
+    /* 戏台：高台上一排铜钱，两只煤球精，台上方藏风车 */
+    a.fill(80, 10, 90, 12, T.HB);
+    a.coins(81, 89, 8);
+    a.e('coal', 84, 9).e(hard ? 'frog' : 'coal', 87, 9);
+    a.b(92, 6, 'star');
+    /* 三格坑 */
+    a.e('frog', 106, 12);
+    a.q(108, 9, 'coin').q(110, 9, 'coin').q(112, 9, 'coin');
+    a.q(110, 5, 'power');
+    a.bs(114, 116, 9);
+    a.b(115, 9, 'multi');
+    a.e('coal', 116, 12).e(hard ? 'frog' : 'coal', 118, 12);
+    a.e('coal', 134, 12);
+    /* 大坑上的横移木板 */
+    a.lift(139, 10, 'x', 139, 142, 3);
+    a.coins(140, 143, 6);
+    a.jar(150, 2, { id: 'back' });
+    a.e('coal', 155, 12).e('coal', 157, 12);
+    a.b(160, 9).q(161, 9, 'coin').b(162, 9);
+    a.e(hard ? 'frogw' : 'frog', 166, 12);
+    /* 城楼：三座越来越高的墩子 */
+    a.fill(172, 11, 174, 12, T.HB);
+    a.fill(177, 9, 179, 12, T.HB);
+    a.e('coal', 181, 12);
+    a.fill(183, 7, 186, 12, T.HB);
+    a.end(193);
     L.areas.main = a.done();
     L.vineTo = 'sky';
 
@@ -170,12 +173,12 @@
     L.areas.sky = s.done();
   }
 
-  /* ===== 1-2 防空洞 ===== */
+  /* ===== 第二关 防空洞 ===== */
   function L12(L, hard) {
-    var a = new Area('main', 192, 'cave', { music: 'cave', mid: 82 });
-    a.gr(0, 79).gr(82, 113).gr(118, 191);
+    var a = new Area('main', 154, 'cave', { music: 'cave', mid: 82 });
+    a.gr(0, 79).gr(82, 113).gr(118, 153);
     a.fill(0, 2, 0, 12, T.BR);
-    a.fill(6, 2, 135, 2, T.BR);
+    a.fill(6, 0, 135, 2, T.BR);
     a.q(10, 9, 'power');
     a.bs(14, 16, 9);
     a.b(15, 9, 'multi');
@@ -205,13 +208,9 @@
     a.q(124, 10, 'coin');
     a.e('frog', 126, 12).e('coal', 130, 12);
     a.stairs(134, 8, 1);
-    a.fill(143, 2, 160, 2, T.BR);
+    a.fill(143, 0, 153, 2, T.BR);
     a.jar(146, 3, { to: { area: 'out', jar: 'in' } });
     a.fill(152, 3, 153, 12, T.BR);
-    a.jar(165, 3, { to: { level: 2 }, label: '1-3' });
-    a.jar(174, 3, { to: { level: 3 }, label: '1-4' });
-    a.fill(190, 2, 191, 12, T.BR);
-    a.warp = { x: 156 };
     L.areas.main = a.done();
 
     var o = new Area('out', 32, 'day', { music: 'day' });
@@ -223,7 +222,7 @@
     L.areas.out = o.done();
   }
 
-  /* ===== 1-3 屋顶 ===== */
+  /* ===== 第三关 屋顶 ===== */
   function L13(L, hard) {
     var a = new Area('main', 176, 'dusk', { music: 'day', mid: 72 });
     function roof(x, y, w) { a.fill(x, y, x + w - 1, y, T.RF); a.d('hbody', x, y + 1, { w: w, h: 14 - y }); }
@@ -257,7 +256,7 @@
     L.areas.main = a.done();
   }
 
-  /* ===== 1-4 古庙 ===== */
+  /* ===== 第四关 古庙 ===== */
   function L14(L, hard) {
     var a = new Area('main', 150, 'temple', { music: 'temple', mid: 64 });
     a.fill(0, 2, 149, 3, T.HB);
@@ -276,8 +275,7 @@
     a.e(hard ? 'frog' : 'coal', 86, 12);
     if (hard) a.set(90, 9, T.HB).e('firebar', 90, 9, { n: 4, dir: 1 });
     a.fill(95, 11, 109, 14, T.GR);
-    a.fill(110, 11, 123, 11, T.BG);
-    a.fire(110, 123);
+    a.fill(110, 11, 123, 14, T.GR);
     a.fill(124, 11, 149, 14, T.GR);
     a.fill(149, 4, 149, 10, T.HB);
     a.set(124, 10, T.FU);
@@ -294,7 +292,7 @@
   }
 
   var LV = (window.LV = {});
-  LV.names = ['1-1', '1-2', '1-3', '1-4'];
+  LV.names = ['胡同口', '防空洞', '屋顶', '古庙'];
   LV.time = [400, 400, 300, 300];
   LV.Area = Area;
   LV.build = function (i, loop) {

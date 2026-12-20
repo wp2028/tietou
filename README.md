@@ -12,7 +12,7 @@ dist/            发布源码（即上传包内容）
   js/art.js      像素图绘制（ART）
   js/art2.js     更多精灵与背景
   js/audio.js    WebAudio 实时合成音乐与音效（SND）
-  js/levels.js   关卡数据 1-1 ~ 1-4 及二周目（LV、瓦片常量 T）
+  js/levels.js   关卡数据：胡同口、防空洞、屋顶、古庙及二周目（LV、瓦片常量 T）
   js/game.js     核心：状态机、物理、敌人、计分、流程（GAME.step / GAME.render）
   js/main.js     主循环、键盘/触屏/手柄输入、存档、平台能力适配
 listing/         上架材料：封面、图标、上架信息.md
@@ -38,7 +38,7 @@ python3 -m http.server 8765
 ./scripts/test.sh
 ```
 
-脚本会启动本地服务器，用无头 Chrome 打开 `test/regress.html`，运行 34 项回归检查（包括 15 万帧随机输入），全部通过时退出码为 0。
+脚本会启动本地服务器，用无头 Chrome 打开 `test/regress.html`，运行 36 项回归检查（包括 15 万帧随机输入），全部通过时退出码为 0。
 也可以直接在浏览器里打开 <http://localhost:8765/test/regress.html>，结果会显示在右上角。
 
 | 文件 | 作用 |

@@ -14,8 +14,8 @@
     players: [], cur: 0, two: false, menu: 0, startLvl: 0, cont: null,
     L: null, A: null, cam: 0, timer: 0, tsub: 0, hurry: false,
     p: null, ents: [], parts: [], bumps: [], frz: 0, frzKind: null, paused: false,
-    msg: null, music: null, titleL: null, spd: 1, boss: false, warpShown: false,
-    fw: 0, fwT: 0, fwInit: false, endWait: 0, poleDigit: 0, poleFire: 0
+    msg: null, music: null, titleL: null, spd: 1, boss: false,
+    fw: 0, fwT: 0, fwInit: false, endWait: 0, lvlCoins: 0, poleFire: 0
   });
   G.save = save;
 
@@ -83,10 +83,12 @@
     SND.fx('oneup');
     feel('light');
   }
-  function chain(arr, i, x, y) { if (i < arr.length) addScore(arr[i], x, y); else oneUp(x, y); }
+  /* 连击：分数逐级升高，打满一串奖励一次 1UP，之后只给最高分 */
+  function chain(arr, i, x, y) { if (i < arr.length) addScore(arr[i], x, y); else if (i === arr.length) oneUp(x, y); else addScore(arr[arr.length - 1], x, y); }
   function addCoin() {
     var P0 = pl();
     P0.coins++;
+    S.lvlCoins++;
     if (P0.coins >= 100) { P0.coins = 0; oneUp(); }
   }
 
@@ -722,8 +724,9 @@
     S.L = LV.build(P0.lvl, P0.loop);
     S.A = S.L.areas.main;
     S.ents = []; S.parts = []; S.bumps = [];
-    S.frz = 0; S.paused = false; S.hurry = false; S.msg = null; S.boss = false; S.warpShown = false;
+    S.frz = 0; S.paused = false; S.hurry = false; S.msg = null; S.boss = false;
     S.fw = 0; S.fwT = 0; S.fwInit = false; S.endWait = 0; S.poleFire = 0;
+    if (!P0.mid) S.lvlCoins = 0;
     var A = S.A, tx = P0.mid && A.mid ? A.mid : 2;
     S.p = newP(tx * 16 + 2, A.floorY(tx) - (P0.pw ? 28 : 14), P0.pw);
     S.cam = Math.max(0, Math.min(S.p.x - 64, A.w * 16 - W));
@@ -828,7 +831,6 @@
     /* 碰到引信或越过引信所在的那条线都算点燃，避免跳过去卡关 */
     if (A.fuse && (ov(p, { x: A.fuse.x * 16 + 2, y: A.fuse.y * 16, w: 12, h: 16 }) || p.x + p.w / 2 > A.fuse.x * 16 + 8)) { startFuse(); return; }
     if (A.exitRight && p.x > A.w * 16 - 20) { gotoArea(A.exitRight.area, { fall: true, x: A.exitRight.x }); return; }
-    if (A.warp && !S.warpShown && p.x > A.warp.x * 16) S.warpShown = true;
   }
   function updClimb() {
     var p = S.p, v = p.vine;
@@ -864,7 +866,6 @@
     p.mode = 'pole'; p.t = 0; p.vx = 0; p.vy = 0; p.star = 0; p.duck = false;
     var pts = feet < 72 ? 5000 : feet < 104 ? 2000 : feet < 136 ? 800 : feet < 168 ? 400 : 100;
     addScore(pts, A.pole.x * 16 + 14, p.y);
-    S.poleDigit = S.timer % 10;
     S.poleFire = 0;
     p.x = A.pole.x * 16 + 8 - p.w + 1;
     p.dir = 1;
@@ -955,7 +956,7 @@
           addScore(50 * n);
           if (p.t % 3 === 0) SND.fx('tick');
         } else if (S.timer <= 0) {
-          if (!S.fwInit) { S.fwInit = true; S.fw = S.poleDigit === 8 ? 6 : S.poleDigit === 6 ? 3 : 0; S.fwT = 20; S.endWait = 0; }
+          if (!S.fwInit) { S.fwInit = true; S.fw = Math.min(6, Math.floor(S.lvlCoins / 10)); S.fwT = 20; S.endWait = 0; }
           if (S.fw > 0) {
             if (--S.fwT <= 0) {
               firework(A.gate.x * 16 + rnd(0, 96), rnd(40, 100));
@@ -986,7 +987,7 @@
         if (p.x >= A.npc.x * 16 - 26) {
           p.vx = 0; p.mode = 'talk'; p.t = 0; p.dir = 1;
           S.msg = pl().loop === 0
-            ? ['喵～谢谢小虎赶跑了年兽！', '可饺子不在这儿……', '年兽把它藏到更远的古庙去啦！']
+            ? ['喵～鞭炮一响，年兽吓跑啦！', '它逃得急，饺子撒了一路，', '天亮前再走一趟，全捡回来吧！']
             : ['小虎真棒！', '饺子全都找回来啦！', '快回家吃年夜饭喽！'];
         }
         break;
@@ -1361,8 +1362,8 @@
     ART.text(g, pad(S.st === 'title' ? 0 : P0.score, 6), 20, 16, '#fff', '#000');
     g.drawImage(ART.spr('hcoin'), 92, 16);
     ART.text(g, 'x' + pad(S.st === 'title' ? 0 : P0.coins, 2), 102, 16, '#fff', '#000');
-    ht('世界', 150, 5, 7.5, '#fff', 'left', { sh: 1 });
-    ART.text(g, LV.names[S.st === 'title' ? 0 : P0.lvl] + (P0.loop && S.st !== 'title' ? '*' : ''), 150, 16, '#fff', '#000');
+    ht('关卡', 150, 5, 7.5, '#fff', 'left', { sh: 1 });
+    ht(LV.names[S.st === 'title' ? 0 : P0.lvl] + (P0.loop && S.st !== 'title' ? '★' : ''), 150, 15, 7.5, '#fff', 'left', { sh: 1 });
     ht('时间', 206, 5, 7.5, '#fff', 'left', { sh: 1 });
     if (S.st === 'play') ART.text(g, pad(S.timer, 3), 208, 16, S.timer <= 100 && (S.anim & 16) ? '#ffd447' : '#fff', '#000');
   }
@@ -1441,7 +1442,7 @@
     g.fillRect(0, 0, W, H);
     drawHUD();
     if (S.two) ht(P0.name + (S.cur === 0 ? '（1P）' : '（2P）'), 128, 72, 10, S.cur === 0 ? '#fff' : '#ffd447', 'center');
-    ht('世界 ' + LV.names[P0.lvl] + (P0.loop ? '  二周目' : ''), 128, 92, 12, '#fff', 'center');
+    ht('第' + '一二三四'.charAt(P0.lvl) + '关 · ' + LV.names[P0.lvl] + (P0.loop ? '  二周目' : ''), 128, 92, 12, '#fff', 'center');
     g.drawImage(ART.spr('s_stand', P0.pal), 104, 114);
     ART.text(g, 'x ' + P0.lives, 126, 119, '#fff');
     if (P0.lvl === 3) ht('古庙里住着年兽，小心火！', 128, 150, 8, '#ffd447', 'center');
@@ -1495,7 +1496,6 @@
     if (S.p.mode !== 'pipeIn' && S.p.mode !== 'pipeOut') drawPlayer(cx);
     drawParts(cx);
     drawHUD();
-    if (A.warp && S.warpShown) ht('欢迎来到秘密通道！', 128, 60, 10, '#ffd447', 'center', { sh: 1 });
     if (S.msg) {
       panel(28, 58, 200, 66);
       for (i = 0; i < S.msg.length; i++) ht(S.msg[i], 128, 66 + i * 18, 9, '#fff', 'center', { sh: 1 });
